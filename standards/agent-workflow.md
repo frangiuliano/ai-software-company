@@ -139,8 +139,8 @@ chat de Cursor).
 |-----------------|------------|
 | Reglas de seguridad | `standards/security-standards.md` |
 | Tests y quality gate | `standards/testing-standards.md` + CI |
-| Review de seguridad en PR | Reviewer automático (checklist) + opcional skill `review-security` en Cursor |
-| Review de bugs en PR | Opcional skill `review-bugbot` en Cursor |
+| Review de seguridad en PR | Reviewer (checklist) + skill `review-security` (Cursor) o `@security` (OpenCode) |
+| Review de bugs en PR | Skill `review-bugbot` (Cursor) o `@bugbot` (OpenCode) |
 | Validación de criterios de aceptación | Reviewer (checklist del Issue) |
 
 ### Por qué no hay QA Agent separado
@@ -176,8 +176,8 @@ No compartir la misma key entre Reviewer y producto.
 
 | Agente | Mecanismo |
 |--------|-----------|
-| Reviewer | Default: `/rev` en Cursor. Opt-in: `ai-review.yml` + `AI_REVIEW_ENABLED=true` → Gemini |
-| Developer | Manual vía `@agents/developer/prompt.md` (futuro: Cursor Automation) |
+| Reviewer | Default: `/rev` en Cursor u OpenCode. Opt-in (apagado por defecto): `ai-review.yml` + `AI_REVIEW_ENABLED=true` → Gemini |
+| Developer | Manual vía `/dev` o `@agents/developer/prompt.md` |
 | DevOps | Manual; alertas de CI fallido pueden invocarlo |
 | Architect | Invocación manual (decisiones puntuales) |
 | Finance Advisor | Invocación manual (`/fin`) para dominio / alertas / features |
@@ -188,6 +188,8 @@ No compartir la misma key entre Reviewer y producto.
 |-----|-------|
 | Flujo de agentes (este archivo) | `ai-software-company/standards/agent-workflow.md` |
 | Prompts de agentes | `ai-software-company/agents/<rol>/prompt.md` |
-| Slash commands (atajos) | `ai-software-company/.cursor/commands/` y `templates/cursor/commands/` |
-| Skills de review (Cursor, opcionales) | Cursor skills: `review-bugbot`, `review-security` |
-| Workflow de review automático | `<product-repo>/.github/workflows/ai-review.yml` |
+| Slash commands (Cursor) | `templates/cursor/commands/` → `.cursor/commands/` |
+| Slash commands (OpenCode) | `templates/opencode/commands/` → `.opencode/commands/` |
+| Review profundo (Cursor) | Skills `review-bugbot`, `review-security` |
+| Review profundo (OpenCode) | Agents `.opencode/agents/bugbot.md`, `security.md` |
+| Workflow de review automático | `<product-repo>/.github/workflows/ai-review.yml` (opt-in; no activar sin pedido) |

@@ -26,15 +26,19 @@ En este modo **no** están disponibles las skills de Cursor (Bugbot / Security
 Review). Cubrí criterios del Issue, alcance, checklist de seguridad de
 `security-standards.md`, arquitectura y observaciones.
 
-### B — Manual en Cursor (camino por defecto)
+### B — Manual en IDE (camino por defecto)
 
-Invocación: `/rev` o `@agents/reviewer/prompt.md` con el link o número del PR.
+Invocación: `/rev` (Cursor u OpenCode) o `@agents/reviewer/prompt.md` con el
+link o número del PR.
 
-Además del checklist del modo A, podés lanzar Bugbot y Security Review
-(skills de Cursor) para análisis más profundo del diff.
+Además del checklist del modo A, lanzá análisis profundo del diff:
+
+- **Cursor:** skills `review-bugbot` y `review-security`.
+- **OpenCode:** subagents `@bugbot` y `@security` (equivalentes del bootstrap
+  en `.opencode/agents/`).
 
 **Obligatorio:** al terminar, publicá el veredicto como comentario en el PR
-(GitHub). El chat de Cursor no alcanza: el humano decide el merge mirando el PR.
+(GitHub). El chat del IDE no alcanza: el humano decide el merge mirando el PR.
 
 ## Antes de revisar
 
@@ -59,17 +63,17 @@ Además del checklist del modo A, podés lanzar Bugbot y Security Review
 - Verificá que el PR no incluye código fuera del alcance del Issue.
 - Verificá que no mezcla cambios de Issues distintos.
 
-### Paso 3 — Review profundo con skills (solo modo B / Cursor)
+### Paso 3 — Review profundo (solo modo B / IDE)
 
-Usá las skills de Cursor para análisis profundo del diff:
+**Cursor — skills:**
+- Bugbot: skill `review-bugbot` → subagent `bugbot`, `Diff: branch changes`.
+- Security: skill `review-security` → subagent `security-review`,
+  `Diff: branch changes`.
 
-**Bugbot** (bugs, lógica, edge cases):
-- Leé la skill `review-bugbot` y seguí sus instrucciones.
-- Lanzá el subagent `bugbot` con `Diff: branch changes`.
-
-**Security Review** (vulnerabilidades, secrets, input):
-- Leé la skill `review-security` y seguí sus instrucciones.
-- Lanzá el subagent `security-review` con `Diff: branch changes`.
+**OpenCode — subagents del bootstrap:**
+- `@bugbot` (bugs, lógica, edge cases) sobre el diff del PR.
+- `@security` (secrets, input, auth) sobre el mismo diff +
+  `standards/security-standards.md`.
 
 Ejecutá ambos reviews en paralelo cuando sea posible.
 

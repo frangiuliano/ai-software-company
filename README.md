@@ -21,12 +21,12 @@ ai-software-company/
 │   ├── testing-standards.md     # Convenciones de testing y CI
 │   └── architecture-standards.md # Estructura de módulos y capas
 └── templates/
-    ├── cursor/                  # Slash commands para bootstrap
+    ├── cursor/                  # Slash commands para Cursor
+    ├── opencode/                # Commands + agents para OpenCode
     └── github/
         ├── labels.json         # Labels estándar para bootstrap
         └── ISSUE_WORKFLOW.md   # Template de extensiones por proyecto
 ```
-
 ## Flujo del equipo
 
 ```
@@ -56,22 +56,25 @@ Detalle completo en [`standards/agent-workflow.md`](standards/agent-workflow.md)
 | Architect | Asesoría | `/arch` | `agents/architect/prompt.md` |
 | DevOps | Asesoría | `/ops` | `agents/devops/prompt.md` |
 | Developer | Ejecución | `/dev` | `agents/developer/prompt.md` |
-| Reviewer | Gate | `/rev` (default) o `ai-review.yml` (opt-in) | `agents/reviewer/prompt.md` |
+| Reviewer | Gate | `/rev` (Cursor u OpenCode; AI Review opt-in apagado) | `agents/reviewer/prompt.md` |
 
 Security y QA no tienen agente dedicado: viven en estándares + Reviewer + CI.
+En OpenCode, el review profundo usa subagents `@bugbot` y `@security`.
 
 ### Slash commands
 
-En Agent chat, escribí `/` y elegí el comando. Ejemplos:
+En Cursor u OpenCode, escribí `/` y elegí el comando. Ejemplos:
 
 - `/dev siguiente` — próximo issue hasta PR
 - `/dev 8` — issue #8 hasta PR
 - `/rev 12` — review del PR #12
 - `/po <idea>` — crear Issues
 - `/arch <pregunta>` — asesoría de diseño
-- `/ops <tema>` — CI / infra / AI Review
+- `/ops <tema>` — CI / infra
+- `/bugbot` / `/security` — (OpenCode) reviews profundos standalone
 
-Detalle de instalación: [`templates/cursor/README.md`](templates/cursor/README.md).
+Instalación Cursor: [`templates/cursor/README.md`](templates/cursor/README.md).
+Instalación OpenCode: [`templates/opencode/README.md`](templates/opencode/README.md).
 
 ## Templates por repo de producto
 
@@ -82,6 +85,7 @@ Al crear un repo de producto, copiá:
 | `templates/github/ISSUE_WORKFLOW.md` | `.github/ISSUE_WORKFLOW.md` |
 | `templates/github/labels.json` | Usar para crear labels en GitHub (ver `issue-workflow.md`) |
 | `templates/cursor/commands/*.md` | `.cursor/commands/` |
+| `templates/opencode/**` | `.opencode/` + `AGENTS.md` + `opencode.json` (ver README) |
 
 El PR template (`.github/PULL_REQUEST_TEMPLATE.md`) también vive en cada repo
 de producto porque GitHub lo requiere ahí.
