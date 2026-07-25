@@ -2,6 +2,12 @@
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["AGENTS.md"],
   "permission": {
+    "external_directory": {
+      "../ai-software-company/**": "allow"
+    },
+    "edit": {
+      "../ai-software-company/**": "deny"
+    },
     "bash": {
       "*": "ask",
       "gh *": "allow",

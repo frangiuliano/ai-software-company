@@ -27,6 +27,9 @@ Abrí **esa carpeta del producto** en OpenCode Desktop (idealmente con
 - Modelo: cualquiera configurado en OpenCode (free Zen ok para empezar).
 - No hace falta MCP de GitHub al inicio: `gh` alcanza. MCP es opcional
   (ver docs de OpenCode); puede consumir mucho contexto.
+- `opencode.json` permite leer el sibling `../ai-software-company/**` via
+  `external_directory` (y niega edits ahí). Si el framework está en otra ruta,
+  agregá el path absoluto bajo `permission.external_directory`.
 
 ## Uso
 
