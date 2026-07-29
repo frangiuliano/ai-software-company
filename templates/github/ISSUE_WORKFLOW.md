@@ -11,9 +11,13 @@ Este proyecto sigue el estándar definido en
 - **Tipos usados:** `type:foundation` para setup/infra/DB, `type:feature` para
   funcionalidad de producto.
 - **Labels adicionales:** (ninguno por ahora)
+- **GLOBAL_BACKLOG (si multi-repo):** path a `.github/GLOBAL_BACKLOG.md` o
+  puntero al repo canónico. Obligatorio para que `/dev siguiente` elija entre
+  backend/frontend.
 
 ## Notas
 
 - El número de issue en GitHub no coincide necesariamente con el orden de
-  ejecución. Usar el label `order-NN` para saber qué tomar primero.
+  ejecución. Usar el label `order-NN` (o `G-NN` en GLOBAL_BACKLOG) para saber
+  qué tomar primero.
 - El Developer Agent debe leer este archivo antes de elegir el próximo issue.

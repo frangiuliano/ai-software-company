@@ -53,7 +53,32 @@ Las secciones del body y los labels deben ser **consistentes entre sí**.
 
 ## Algoritmo: elegir el próximo issue (Developer)
 
-Seguí estos pasos en orden:
+### A) Producto multi-repo (si existe GLOBAL_BACKLOG)
+
+Si `.github/ISSUE_WORKFLOW.md` declara un **GLOBAL_BACKLOG** (path canónico o
+puntero a otro repo del mismo producto), **ese orden manda** sobre el
+`order-NN` local al elegir `/dev` / `siguiente`:
+
+1. Leé `.github/ISSUE_WORKFLOW.md` y localizá `GLOBAL_BACKLOG.md` (canónico o
+   path relativo al repo hermano).
+2. Recorré la tabla por `G-NN` ascendente.
+3. Para cada fila:
+   a. Si el issue de GitHub en ese repo está cerrado → saltá.
+   b. Si alguna dependencia de la fila (u otras en el body del issue) sigue
+      abierta (puede ser `backend#N` / `frontend#N`) → saltá.
+   c. Si ese issue ya tiene `status:in-progress` → saltá.
+   d. Si otro issue del mismo `scope:*` **en el mismo repo** ya tiene
+      `status:in-progress` → saltá.
+   e. Si pasa → **ese es el issue**. Trabajá en el **repo indicado** por la
+      fila (aunque el chat se haya abierto desde el otro). Anunciá:
+      `Próxima global: G-NN → <repo>#N — <título>`.
+4. `parallel-ok` no hace que un solo agente saltee una fila anterior abierta;
+   sirve para que un humano lance un segundo `/dev #N` en el otro repo.
+5. Si ninguna fila pasa, reportá qué `G-NN` bloquea y por qué.
+
+### B) Un solo repo (default)
+
+Si no hay GLOBAL_BACKLOG, seguí estos pasos:
 
 1. Leé `.github/ISSUE_WORKFLOW.md` del repo de producto (si existe) para
    conocer extensiones de labels.
@@ -91,6 +116,9 @@ Seguí estos pasos en orden:
 4. Escribí dependencias cruzadas en el body (`Dependencias`, `Bloquea a`).
 5. Agrupá por fase con `scope:*` si aplica (ej. `scope:mvp`).
 6. Verificá que no haya ciclos de dependencia.
+7. Si el producto es **multi-repo**, actualizá `GLOBAL_BACKLOG.md` (tabla
+   `G-NN` con repo + issue + deps). Ese archivo es la fuente de verdad para
+   `/dev siguiente` entre repos.
 
 ## Bootstrap de labels en un repo nuevo
 
@@ -121,6 +149,7 @@ done < <(jq -c '.[]' templates/github/labels.json)
 | Seguridad, testing, arquitectura | `ai-software-company/standards/*-standards.md` |
 | Template de labels para bootstrap | `ai-software-company/templates/github/labels.json` |
 | Extensiones por proyecto (opcional) | `<product-repo>/.github/ISSUE_WORKFLOW.md` |
+| Orden multi-repo (opcional) | `<product-repo>/.github/GLOBAL_BACKLOG.md` (o puntero) |
 | Prompt del Developer Agent | `ai-software-company/agents/developer/prompt.md` |
 | Prompt del Product Owner Agent | `ai-software-company/agents/product-owner/prompt.md` |
 

@@ -12,13 +12,21 @@ Seguí el algoritmo definido en
 
 1. Leé el estándar completo y, si existe, `.github/ISSUE_WORKFLOW.md` del repo
    de producto (extensiones del proyecto).
-2. Elegí el issue con menor `order-NN` cuyas dependencias estén cerradas.
-3. No tomes un issue si otro del mismo `scope:*` ya tiene `status:in-progress`.
-4. Marcá `status:in-progress` al empezar.
-5. Si ningún issue está disponible, reportá qué lo está bloqueando.
+2. **Multi-repo:** si el workflow apunta a un `GLOBAL_BACKLOG.md`, usá la
+   sección **A) Producto multi-repo** del estándar (orden `G-NN` entre
+   backend/frontend). Trabajá en el repo que indique la fila ganadora, aunque
+   el chat se haya abierto desde el otro. Anunciá
+   `Próxima global: G-NN → <repo>#N — <título>` antes de implementar.
+3. **Un solo repo:** elegí el issue con menor `order-NN` cuyas dependencias
+   estén cerradas (sección **B)** del estándar).
+4. No tomes un issue si otro del mismo `scope:*` **en el mismo repo** ya tiene
+   `status:in-progress`.
+5. Marcá `status:in-progress` al empezar.
+6. Si ningún issue está disponible, reportá qué lo está bloqueando (incluí el
+   `G-NN` o `order-NN` y la dependencia abierta).
 
-El número de issue en GitHub no define el orden de ejecución — usá el label
-`order-NN`.
+El número de issue en GitHub no define el orden de ejecución — usá `G-NN`
+(multi-repo) o el label `order-NN` (repo único).
 
 ## Antes de empezar
 

@@ -110,8 +110,9 @@ de DevOps (el DevOps puede ser invocado antes para asesorar).
 | Issue con `order-NN` disponible y dependencias cerradas | Tomar issue, implementar |
 | Reviewer pide cambios | Corregir y re-push |
 
-**Invocación:** `/dev` (ej. `/dev siguiente`, `/dev 8`) o `@agents/developer/prompt.md`
-**Selección automática de issue:** algoritmo en `issue-workflow.md`.
+**Invocación:** `/dev` (ej. `/dev siguiente`, `/dev 8`, `/dev backend#2`) o `@agents/developer/prompt.md`
+**Selección automática de issue:** algoritmo en `issue-workflow.md` (si hay
+`GLOBAL_BACKLOG.md` multi-repo, el orden `G-NN` manda entre backend/frontend).
 
 ### Reviewer
 

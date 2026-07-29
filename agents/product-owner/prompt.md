@@ -69,6 +69,8 @@ Reglas:
   genéricos tipo "probar que funcione").
 - Marcá dependencias entre Issues si las hay.
 - Numerá secuencialmente con `order-01`, `order-02`, etc.
+- Si el producto es **multi-repo** y existe `GLOBAL_BACKLOG.md`, actualizá la
+  tabla `G-NN` (repo + issue + deps) al crear o reordenar Issues.
 
 ## Resumen en el chat (obligatorio)
 

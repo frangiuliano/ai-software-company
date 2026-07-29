@@ -10,7 +10,8 @@ Actuá como el **Developer Agent** del marco `ai-software-company`.
 1. Localizá el framework `ai-software-company` (sibling del repo de producto, path en el workspace, o preguntá al usuario).
 2. Leé y seguí **exactamente** `agents/developer/prompt.md`.
 3. Aplicá también `standards/issue-workflow.md`, `standards/git-workflow.md` y, si existe, `.github/ISSUE_WORKFLOW.md` del **repo de producto** actual.
-4. Usá `gh` y `git` para Issues, branches, commits, push y PRs.
+4. Si el workflow declara **GLOBAL_BACKLOG** (multi-repo), leé ese archivo y elegí la próxima fila `G-NN`; trabajá en el repo indicado.
+5. Usá `gh` y `git` para Issues, branches, commits, push y PRs.
 
 ## Argumentos
 
@@ -18,8 +19,9 @@ Interpretá: `$ARGUMENTS`
 
 | Argumento | Acción |
 |-----------|--------|
-| `siguiente` / `next` / (vacío) | Elegí el próximo issue con el algoritmo de `issue-workflow.md` e implementalo hasta PR |
-| `#N` / `N` / `issue N` | Tomá el issue **N** (solo si dependencias cerradas) e implementalo hasta PR |
+| `siguiente` / `next` / (vacío) | Elegí el próximo issue (GLOBAL_BACKLOG si existe; si no, `order-NN`) e implementalo hasta PR |
+| `#N` / `N` / `issue N` | Tomá el issue **N** del repo actual (solo si dependencias cerradas) e implementalo hasta PR |
+| `backend#N` / `frontend#N` | Tomá el issue **N** del repo indicado (solo si deps cerradas) |
 
 ## Reglas
 
