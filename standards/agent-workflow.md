@@ -111,6 +111,7 @@ de DevOps (el DevOps puede ser invocado antes para asesorar).
 | Reviewer pide cambios | Corregir y re-push |
 
 **Invocación:** `/dev` (ej. `/dev siguiente`, `/dev 8`, `/dev backend#2`) o `@agents/developer/prompt.md`
+**Arranque:** `standards/developer-checklist.md` (standards completos bajo demanda).
 **Selección automática de issue:** algoritmo en `issue-workflow.md` (si hay
 `GLOBAL_BACKLOG.md` multi-repo, el orden `G-NN` manda entre backend/frontend).
 
@@ -188,6 +189,7 @@ No compartir la misma key entre Reviewer y producto.
 | Qué | Dónde |
 |-----|-------|
 | Flujo de agentes (este archivo) | `ai-software-company/standards/agent-workflow.md` |
+| Checklist liviano `/dev` | `ai-software-company/standards/developer-checklist.md` |
 | Prompts de agentes | `ai-software-company/agents/<rol>/prompt.md` |
 | Slash commands (Cursor) | `templates/cursor/commands/` → `.cursor/commands/` |
 | Slash commands (OpenCode) | `templates/opencode/commands/` → `.opencode/commands/` |

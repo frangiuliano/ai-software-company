@@ -17,6 +17,7 @@ ai-software-company/
 │   ├── git-workflow.md          # Branches, commits y PRs
 │   ├── issue-workflow.md        # Labels y orden de ejecución
 │   ├── agent-workflow.md        # Cuándo actúa cada agente
+│   ├── developer-checklist.md   # Arranque liviano para /dev (token-light)
 │   ├── security-standards.md    # Reglas de seguridad
 │   ├── testing-standards.md     # Convenciones de testing y CI
 │   └── architecture-standards.md # Estructura de módulos y capas
@@ -44,6 +45,7 @@ Detalle completo en [`standards/agent-workflow.md`](standards/agent-workflow.md)
 | [`git-workflow.md`](standards/git-workflow.md) | Branches, commits, PRs |
 | [`issue-workflow.md`](standards/issue-workflow.md) | Labels, orden, selección de issues |
 | [`agent-workflow.md`](standards/agent-workflow.md) | Triggers y encadenamiento de agentes |
+| [`developer-checklist.md`](standards/developer-checklist.md) | Arranque liviano de `/dev` (standards bajo demanda) |
 | [`security-standards.md`](standards/security-standards.md) | Secrets, input externo, IA |
 | [`testing-standards.md`](standards/testing-standards.md) | Tests, pre-push, CI |
 | [`architecture-standards.md`](standards/architecture-standards.md) | Módulos, capas, decisiones |

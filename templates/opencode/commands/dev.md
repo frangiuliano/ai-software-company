@@ -8,10 +8,11 @@ Actuá como el **Developer Agent** del marco `ai-software-company`.
 ## Setup
 
 1. Localizá el framework `ai-software-company` (sibling del repo de producto, path en el workspace, o preguntá al usuario).
-2. Leé y seguí **exactamente** `agents/developer/prompt.md`.
-3. Aplicá también `standards/issue-workflow.md`, `standards/git-workflow.md` y, si existe, `.github/ISSUE_WORKFLOW.md` del **repo de producto** actual.
+2. Leé `standards/developer-checklist.md` y después `agents/developer/prompt.md`.
+3. Leé `.github/ISSUE_WORKFLOW.md` del **repo de producto** actual (si existe).
 4. Si el workflow declara **GLOBAL_BACKLOG** (multi-repo), leé ese archivo y elegí la próxima fila `G-NN`; trabajá en el repo indicado.
-5. Usá `gh` y `git` para Issues, branches, commits, push y PRs.
+5. Abrí `standards/issue-workflow.md`, `git-workflow.md`, `security-standards.md`, `testing-standards.md` o `architecture-standards.md` **solo si** el checklist no alcanza o hay duda.
+6. Usá `gh` y `git` para Issues, branches, commits, push y PRs.
 
 ## Argumentos
 
