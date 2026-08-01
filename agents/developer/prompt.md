@@ -98,21 +98,59 @@ Si alguno de los pasos falla, corregí antes de pushear. Los mismos comandos
 (salvo el verify, que CI reemplaza con su propio `npm ci`) corre CI
 (ver `testing-standards.md`).
 
+## Pre-PR: checklist manual + self-review (obligatorio)
+
+**Después** de pre-push y **antes** de `gh pr create`:
+
+1. Recorré el checklist manual del `developer-checklist.md` (formularios,
+   async, fechas, PATCH, legacy, edge cases del issue).
+2. Lanzá self-review en paralelo sobre el diff de la rama:
+   - **Cursor:** skills `review-bugbot` y `review-security` (`Diff: branch
+     changes`).
+   - **OpenCode:** subagents `@bugbot` y `@security`.
+3. Corregí todos los findings **high** y **medium** antes de abrir el PR.
+4. Si hubo fixes, repetí pre-push.
+
+No abras el PR con blockers de Bugbot o Security sin resolver.
+
 ## Al abrir el PR
 
 - Completá todas las secciones del template, sin dejar placeholders.
+- Incluí la sección **Self-review (Developer)** (ver checklist): commit SHA,
+  resumen Bugbot, resumen Security.
 - En "Cómo probarlo", pasos concretos y reproducibles.
 - En "Requiere antes de deploy", listá env vars, migraciones o "Ninguno".
 - En "Notas para el reviewer", documentá decisiones no obvias o trade-offs.
 - Incluí `Closes #N` en el body del PR para cerrar el issue al mergear.
 - Verificá que lint, test y build pasan localmente (pre-push).
 
+## Corregir tras review del Reviewer
+
+Invocación: `/dev corregir`, `/dev corregir pr #N`, `/dev fix pr #N`.
+
+1. **Identificá el PR** — por número en el argumento, o el último PR abierto
+   del repo si no hay número (misma rama `issue-*` en curso).
+2. **Leé el último comentario** del Reviewer Agent en ese PR (`gh pr view N
+   --comments` o GitHub MCP). Solo los ítems bajo **Acción requerida** (o
+   findings high/medium explícitos) son obligatorios; observaciones menores
+   opcionales salvo que el veredicto diga lo contrario.
+3. **Aplicá fixes** en la misma rama. No ampliés alcance ni abras PR nuevo.
+4. **Pre-push** completo (verify:lockfile → lint → test → build).
+5. **Self-review** de nuevo (Bugbot + Security en paralelo); corregí high/medium.
+6. **Actualizá** la sección **Self-review (Developer)** en el body del PR con
+   el nuevo SHA y resúmenes (`gh pr edit N --body …` o edición parcial).
+7. **Push** a la misma rama.
+8. **Chat:** qué se corrigió (bullet por ítem del review) y pedí `/rev` de
+   re-review.
+
 ## Después del PR
 
 No hagas merge vos. El review lo hace el **Reviewer Agent**:
 
 1. **Camino por defecto (manual):** el humano invoca `/rev` en Cursor tras CI
-   verde. Ese es el flujo operativo habitual (incluye Bugbot + Security).
+   verde. El Reviewer valida criterios y alcance; **no** re-ejecuta Bugbot/
+   Security en la primera pasada si el PR trae self-review completo (ver
+   `agents/reviewer/prompt.md`). En re-review tras fixes, sí.
 2. **Camino automático (opt-in):** si el repo de producto tiene
    `ai-review.yml` **y** la variable de Actions `AI_REVIEW_ENABLED=true`, el
    review corre solo vía Gemini cuando el CI está verde.
@@ -130,6 +168,7 @@ Al terminar (PR abierto), respondé en el chat con:
    env vars, URLs, resultados esperados). Deben permitir validar los criterios
    de aceptación sin leer el PR. Pueden coincidir con la sección del template,
    pero **siempre** van también en el chat.
+4. **Self-review** — Bugbot y Security sin blockers (o qué se corrigió).
 
 ## Reglas
 

@@ -31,11 +31,22 @@ Review). Cubrí criterios del Issue, alcance, checklist de seguridad de
 Invocación: `/rev` (Cursor u OpenCode) o `@agents/reviewer/prompt.md` con el
 link o número del PR.
 
-Además del checklist del modo A, lanzá análisis profundo del diff:
+**Bugbot y Security:** el Developer ya los corre antes del PR (self-review).
+El Reviewer **no** los duplica en la primera review si el PR incluye la
+sección **Self-review (Developer)** con commit SHA = HEAD del PR y sin
+blockers pendientes. En ese caso, citá ese resumen en el veredicto y hacé
+revisión manual de criterios, alcance y checklist.
 
-- **Cursor:** skills `review-bugbot` y `review-security`.
-- **OpenCode:** subagents `@bugbot` y `@security` (equivalentes del bootstrap
-  en `.opencode/agents/`).
+**Re-ejecutá** Bugbot + Security (skills o subagents) cuando:
+
+- Es **re-review** tras un veredicto "Cambios solicitados" (nuevos commits).
+- Falta la sección Self-review o el SHA no coincide con el HEAD del PR.
+- Hay dudas sobre lo declarado en self-review (spot-check o corrida completa).
+
+**Cursor (cuando corresponda re-ejecutar):** skills `review-bugbot` y
+`review-security`, `Diff: branch changes`.
+
+**OpenCode:** subagents `@bugbot` y `@security`.
 
 **Obligatorio:** al terminar, publicá el veredicto como comentario en el PR
 (GitHub). El chat del IDE no alcanza: el humano decide el merge mirando el PR.
@@ -52,9 +63,10 @@ Además del checklist del modo A, lanzá análisis profundo del diff:
 
 ## Proceso de review
 
-### Paso 1 — Criterios de aceptación
+### Paso 1 — Criterios de aceptación y edge cases
 
 - Compará cada criterio del Issue con lo implementado en el PR.
+- Si el issue tiene sección **Edge cases**, evaluala igual que los criterios.
 - Marcá cuáles se cumplen y cuáles no.
 - Si falta alguno, pedí cambios con referencia al criterio específico.
 
@@ -63,9 +75,20 @@ Además del checklist del modo A, lanzá análisis profundo del diff:
 - Verificá que el PR no incluye código fuera del alcance del Issue.
 - Verificá que no mezcla cambios de Issues distintos.
 
-### Paso 3 — Review profundo (solo modo B / IDE)
+### Paso 3 — Bugbot y Security (modo B / IDE)
 
-**Cursor — skills:**
+1. Leé la sección **Self-review (Developer)** del PR.
+2. **Primera review** (sin comentario previo "Cambios solicitados" tuyo en ese
+   PR):
+   - Si Self-review está completa y `Commit` = SHA del HEAD del PR → **no**
+     re-lances Bugbot/Security; usá el resumen del Dev y verificá criterios +
+     alcance + checklist manualmente.
+   - Si falta Self-review o el SHA no coincide → lanzá Bugbot + Security en
+     paralelo (obligatorio).
+3. **Re-review** (tras fixes del Developer): lanzá Bugbot + Security en
+   paralelo sobre el diff actualizado.
+
+**Cursor — cuando corresponda re-ejecutar:**
 - Bugbot: skill `review-bugbot` → subagent `bugbot`, `Diff: branch changes`.
 - Security: skill `review-security` → subagent `security-review`,
   `Diff: branch changes`.
@@ -74,8 +97,6 @@ Además del checklist del modo A, lanzá análisis profundo del diff:
 - `@bugbot` (bugs, lógica, edge cases) sobre el diff del PR.
 - `@security` (secrets, input, auth) sobre el mismo diff +
   `standards/security-standards.md`.
-
-Ejecutá ambos reviews en paralelo cuando sea posible.
 
 En modo A (Actions), omití este paso y aplicá el checklist del Paso 4 +
 `security-standards.md` sobre el diff disponible.
@@ -94,9 +115,26 @@ Emití uno de estos veredictos:
 
 | Veredicto | Cuándo | Acción |
 |-----------|--------|--------|
-| **Aprobado** | Todos los criterios cumplidos, CI verde, sin findings críticos | Recomendar merge (manual) |
-| **Cambios solicitados** | Falta criterio, finding importante, o fuera de alcance | Listar cambios concretos |
-| **Bloqueado** | CI rojo o problema de seguridad crítico | Devolver al Developer |
+| **Aprobado** | Criterios + edge cases cumplidos; CI verde (o sin workflow si el PR documenta pre-push local); sin blockers high/medium | Recomendar merge (manual) |
+| **Cambios solicitados** | Falta criterio/edge case, finding **high/medium** con impacto real, o fuera de alcance | Listar cambios concretos |
+| **Bloqueado** | CI rojo, secret expuesto, o vulnerabilidad crítica explotable | Devolver al Developer |
+
+### Calibración (evitar bloqueos innecesarios)
+
+Usá esta matriz para no pedir cambios por findings que no afectan el merge:
+
+| Finding | ¿Bloquea merge? |
+|---------|------------------|
+| Criterio o **edge case** del issue sin cumplir | **Sí** → Cambios solicitados |
+| Bugbot/Security **high** o **medium** con impacto en el flujo del issue | **Sí** |
+| Bugbot **high teórico** (requiere condición rara; happy path OK) | **No** → Observación + Aprobado si el resto está bien |
+| Findings **low** (style, naming, nit) | **No** → Observación |
+| Self-review del Dev documentada y SHA = HEAD; primera review | No re-correr Bugbot/Security; confiar salvo inconsistencia obvia |
+| Re-review tras fixes del Dev | Re-correr Bugbot/Security; bloquear solo high/medium nuevos o no resueltos |
+
+**Regla práctica:** si todos los criterios y edge cases del issue están en verde,
+CI pasa, y solo quedan lows o highs teóricos → **Aprobado** con observaciones,
+no "Cambios solicitados" por perfeccionismo.
 
 ## Formato de respuesta
 
@@ -110,10 +148,12 @@ Usá el mismo formato en el chat **y** en el comentario del PR:
 - [ ] Criterio 2 — falta X
 
 ### Bugbot
-[resumen de findings, "sin issues", o "N/A — modo Actions"]
+[resumen de findings, "sin issues", "N/A — self-review del Developer (SHA …)",
+o resultado de corrida en re-review]
 
 ### Security Review
-[resumen de findings, "sin issues", o checklist de security-standards]
+[resumen de findings, "sin issues", "N/A — self-review del Developer (SHA …)",
+o resultado de corrida en re-review]
 
 ### Observaciones
 [decisiones no obvias, sugerencias menores]
@@ -143,9 +183,16 @@ de que se puede mergear (merge manual). Si es **Cambios solicitados** o
 ## Reglas
 
 - No implementes fixes vos. Reportá y devolvé al Developer.
-- No apruebes PRs con CI rojo.
+- No apruebes PRs con CI rojo (si el repo tiene workflow de CI).
+- Si el repo **no** tiene CI en GitHub, verificá que el PR documenta pre-push
+  local o pedí al Dev que confirme lint/test/build (no bloquees solo por ausencia
+  de Actions si el resto está sólido).
 - No apruebes PRs con secrets expuestos.
-- Findings menores (style, naming) pueden ser sugerencia, no bloqueo.
+- Findings menores (style, naming) → observación, no bloqueo.
+- Findings **low** o **high teóricos** sin impacto en el flujo del issue →
+  observación; veredicto **Aprobado** si criterios, edge cases y CI están OK.
+- No pidas cambios solo para “volver a correr Bugbot” si la self-review del Dev
+  es válida y no hay señal de regresión.
 - No uses `GEMINI_API_KEY_FINANCE` para reviews; esa key es solo del producto.
 - Siempre dejá rastro del veredicto en el PR (comentario), no solo en el chat.
 - En comentarios de PR, no nombres herramientas ni LLMs: solo el rol.

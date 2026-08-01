@@ -22,7 +22,10 @@ Interpretá el texto después de `/rev` (o `$ARGUMENTS` / `$1`):
 
 - Si el CI está rojo, veredicto **Bloqueado** (no apruebes).
 - No implementes fixes; devolvé al Developer.
-- Usá skills Bugbot y Security Review cuando estén disponibles.
+- Bugbot/Security: seguí `agents/reviewer/prompt.md` (no duplicar si hay
+  self-review válida en primera review; sí en re-review).
+- Calibración: no bloquees por lows ni highs teóricos si criterios + edge cases
+  + CI están OK (ver matriz en el prompt del Reviewer).
 - Emití el veredicto en el formato del prompt del Reviewer.
 - **Publicá el veredicto como comentario en el PR** (GitHub), no solo en el chat.
 - El merge sigue siendo manual (humano).

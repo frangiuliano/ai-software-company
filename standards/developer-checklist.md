@@ -61,10 +61,61 @@ npm run build
 `verify:lockfile` = `npm ci` en Linux (Docker). Si falla tras cambiar deps,
 regenerá lockfile con Docker (ver `agents/developer/prompt.md`).
 
+## Pre-PR — checklist manual (antes de self-review)
+
+Recorré estos ítems **solo si aplican** al issue (formularios, async, legacy,
+fechas, PATCH). Si algo falla, corregí antes de Bugbot.
+
+- [ ] **Formularios:** errores de validación visibles aunque la sección esté
+  colapsada; el submit no falla en silencio.
+- [ ] **Async / hooks:** sin races (esperar bootstrap/loading antes de
+  redirect); requests obsoletos ignorados al cambiar `boardId` u otro id.
+- [ ] **Fechas:** fechas “de hoy” en TZ del usuario, no solo `UTC`.
+- [ ] **PATCH / update:** campos omitidos del DTO no borran datos existentes.
+- [ ] **Legacy / migración:** datos con schema viejo siguen funcionando (p. ej.
+  `cardId` vs `paymentMethodId`).
+- [ ] **Edge cases del issue:** sección **Edge cases** del body cumplida (si
+  existe).
+
+## Self-review (obligatorio, antes de abrir el PR)
+
+Después de pre-push + checklist manual, **antes** de `gh pr create`:
+
+1. **Cursor:** skills `review-bugbot` y `review-security` en paralelo,
+   `Diff: branch changes`, sobre el repo de producto.
+2. **OpenCode:** subagents `@bugbot` y `@security` en paralelo (mismo diff).
+3. Corregí **todos** los findings **high** y **medium** antes de abrir el PR.
+   Los **low** documentá en el PR o corregí si son triviales.
+4. Volvé a correr pre-push si hubo fixes.
+
+En el body del PR, sección obligatoria (creala si el template no la tiene):
+
+```markdown
+## Self-review (Developer)
+
+- Commit: `<SHA del HEAD de la rama>`
+- Bugbot: sin issues | N findings (listar high/medium resueltos)
+- Security: sin issues | N findings (listar high/medium resueltos)
+```
+
+El Reviewer **no** re-ejecuta Bugbot/Security en la primera review si esta
+sección está completa y el SHA coincide con el HEAD del PR. En **re-review**
+(tras cambios solicitados), el Dev vuelve a correr self-review y actualiza el SHA.
+
+## Corregir tras review
+
+Invocación: `/dev corregir` | `/dev corregir pr #N` | `/dev fix pr #N`
+
+1. Leé el último comentario del **Reviewer Agent** en el PR (`gh pr view`).
+2. Corregí solo **Acción requerida** / high / medium (no ampliar alcance).
+3. Pre-push + self-review; actualizá **Self-review (Developer)** con nuevo SHA.
+4. Push a la **misma rama** (sin PR nuevo). Reportá en el chat y pedí `/rev`.
+
 ## Al cerrar en el chat
 
 1. Qué se implementó (2–4 líneas).
 2. PR URL/# + `Closes #N`.
 3. Cómo probarlo en local (pasos concretos; obligatorio).
+4. Self-review: Bugbot y Security sin blockers (o qué se corrigió).
 
-No mergear. Review = `/rev` (Bugbot + Security). No invocar PO/otros agentes.
+No mergear. Review = `/rev`. No invocar PO/otros agentes.

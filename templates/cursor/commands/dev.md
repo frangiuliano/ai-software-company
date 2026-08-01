@@ -19,6 +19,7 @@ Interpretá el texto después de `/dev` (o `$ARGUMENTS` / `$1` si está disponib
 | `siguiente` / `next` / (vacío) | Elegí el próximo issue (GLOBAL_BACKLOG si existe; si no, `order-NN` del repo) e implementalo hasta PR |
 | `#N` / `N` / `issue N` | Tomá el issue **N** del repo actual (solo si dependencias cerradas) e implementalo hasta PR |
 | `backend#N` / `frontend#N` | Tomá el issue **N** del repo indicado (si está en el workspace), solo si deps cerradas |
+| `corregir` / `corregir pr #N` / `fix pr #N` | Fixes tras veredicto del Reviewer: leé comentario, corrige, pre-push + self-review, push (misma rama), actualizá Self-review en el PR |
 
 ## Título del chat
 
@@ -37,6 +38,8 @@ Si `rename_chat` aparece en tus herramientas, usalo; si no, no reintentes ni blo
 - No cambies el alcance del Issue.
 - Un issue a la vez; marcá `status:in-progress`.
 - Pre-push: verify:lockfile → lint → test → build.
+- Pre-PR: checklist manual + self-review (Bugbot + Security); corregí high/medium.
+- Incluí sección **Self-review (Developer)** en el body del PR (SHA + resúmenes).
 - Abrí el PR con el template del repo de producto **donde está el issue**.
 - Al cerrar en el chat: qué se hizo, URL/número del PR **y** pasos concretos
   de **cómo probarlo en local** (obligatorio; ver prompt del Developer).

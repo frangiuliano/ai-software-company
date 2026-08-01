@@ -41,6 +41,9 @@ Además del template del Product Owner, todo issue debe incluir:
 - Issue #N (descripción breve)
 (o "Ninguna" si es issue raíz)
 
+## Edge cases
+- [ ] … (o "N/A" si no aplica)
+
 ## Orden de ejecución
 **N de M** — Descripción de posición en el backlog.
 
@@ -139,6 +142,10 @@ done < <(jq -c '.[]' templates/github/labels.json)
 
 3. Copiá `templates/github/ISSUE_WORKFLOW.md` a
    `<product-repo>/.github/ISSUE_WORKFLOW.md` y completá las extensiones.
+4. Copiá `templates/github/PULL_REQUEST_TEMPLATE.md` a
+   `<product-repo>/.github/PULL_REQUEST_TEMPLATE.md`.
+5. Copiá `templates/github/workflows/ci.yml` a
+   `<product-repo>/.github/workflows/ci.yml` (ajustar node-version si hace falta).
 
 ## Dónde vive cada cosa
 
