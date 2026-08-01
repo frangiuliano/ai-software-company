@@ -47,6 +47,7 @@ Detalle: `standards/git-workflow.md`.
 - Frontend (UI): skill `vercel-react-best-practices` → `SKILL.md` + `rules/`
   puntuales. **No** cargar `FULL_GUIDE.md` salvo auditoría amplia.
   Skills design: `frontend-design`, `web-design-guidelines` cuando aplique.
+  Project rules: `.cursor/rules/code-quality.mdc`, `ui-design.mdc` (FE).
 
 ## Pre-push (obligatorio, en orden)
 

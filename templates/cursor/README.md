@@ -31,3 +31,16 @@ En el chat de Agent, escribí `/` y elegí el comando:
 | `/ops` | `/ops <tema CI/infra>` | Asesoría DevOps |
 
 El workspace debe poder resolver `ai-software-company` (multi-root, sibling, o path conocido).
+
+## Project rules (token-light)
+
+Copiá también rules scoped (no always-on globales):
+
+```bash
+mkdir -p .cursor/rules
+cp /path/to/ai-software-company/templates/cursor/rules/code-quality.mdc .cursor/rules/
+```
+
+En frontend, sumá `ui-design.mdc` propio del producto (no uses User Rules largas de design/git/PR).
+
+User Rules globales recomendadas: `~/.cursor/recommended-user-rules.md`.
