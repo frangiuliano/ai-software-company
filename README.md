@@ -31,7 +31,7 @@ ai-software-company/
 ## Flujo del equipo
 
 ```
-PO → (Architect si aplica) → Issues → Developer → PR → CI → Review (/rev o AI Review opt-in) → Merge manual
+PO → (Architect si aplica) → Issues → Developer (pre-push + self-review) → PR → CI → Review (/rev) → Merge manual
          ↑                              ↑
        DevOps (CI/infra)            DevOps (si CI falla)
 ```
@@ -60,15 +60,16 @@ Detalle completo en [`standards/agent-workflow.md`](standards/agent-workflow.md)
 | Developer | Ejecución | `/dev` | `agents/developer/prompt.md` |
 | Reviewer | Gate | `/rev` (Cursor u OpenCode; AI Review opt-in apagado) | `agents/reviewer/prompt.md` |
 
-Security y QA no tienen agente dedicado: viven en estándares + Reviewer + CI.
-En OpenCode, el review profundo usa subagents `@bugbot` y `@security`.
+Security y QA no tienen agente dedicado: viven en estándares + self-review del
+Developer (Bugbot/Security pre-PR) + Reviewer + CI.
 
 ### Slash commands
 
 En Cursor u OpenCode, escribí `/` y elegí el comando. Ejemplos:
 
-- `/dev siguiente` — próximo issue hasta PR
+- `/dev siguiente` — próximo issue hasta PR (incluye self-review pre-PR)
 - `/dev 8` — issue #8 hasta PR
+- `/dev corregir pr #12` — fixes tras veredicto del Reviewer
 - `/rev 12` — review del PR #12
 - `/po <idea>` — crear Issues
 - `/arch <pregunta>` — asesoría de diseño
@@ -85,9 +86,11 @@ Al crear un repo de producto, copiá:
 | Origen | Destino en el repo de producto |
 |--------|-------------------------------|
 | `templates/github/ISSUE_WORKFLOW.md` | `.github/ISSUE_WORKFLOW.md` |
+| `templates/github/PULL_REQUEST_TEMPLATE.md` | `.github/PULL_REQUEST_TEMPLATE.md` |
+| `templates/github/workflows/ci.yml` | `.github/workflows/ci.yml` |
 | `templates/github/labels.json` | Usar para crear labels en GitHub (ver `issue-workflow.md`) |
 | `templates/cursor/commands/*.md` | `.cursor/commands/` |
 | `templates/opencode/**` | `.opencode/` + `AGENTS.md` + `opencode.json` (ver README) |
 
-El PR template (`.github/PULL_REQUEST_TEMPLATE.md`) también vive en cada repo
-de producto porque GitHub lo requiere ahí.
+El PR template y el workflow de CI deben vivir en cada repo de producto
+(porque GitHub los lee desde ahí).

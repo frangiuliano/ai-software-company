@@ -119,15 +119,16 @@ de DevOps (el DevOps puede ser invocado antes para asesorar).
 
 | Trigger | Acción |
 |---------|--------|
-| Invocación manual en Cursor (`/rev`) | **Camino por defecto** — review + comentario en el PR (opcionalmente Bugbot / Security) |
+| Invocación manual en Cursor (`/rev`) | **Camino por defecto** — review + comentario en el PR (Bugbot/Security solo si falta self-review o es re-review) |
 | PR abierto/actualizado hacia `main` + `AI_REVIEW_ENABLED=true` | Workflow `ai-review.yml` (GitHub Actions) |
 | CI verde en el PR (solo si automático on) | Proceder con review vía Gemini API |
 | CI rojo o `AI_REVIEW_ENABLED` ≠ `true` | No revisar en Actions (skip) |
 
 **Invocación manual (default):** `/rev` (ej. `/rev 12`, `/rev siguiente`) o
-`@agents/reviewer/prompt.md` en Cursor. Puede usar skills Bugbot / Security
-Review. El veredicto se publica como **comentario en el PR** (no solo en el
-chat de Cursor).
+`@agents/reviewer/prompt.md` en Cursor. El Developer ya corrió Bugbot/Security
+en self-review pre-PR; el Reviewer no los duplica en la primera pasada si el PR
+documenta self-review válida. En re-review tras fixes, sí re-ejecuta. El
+veredicto se publica como **comentario en el PR** (no solo en el chat de Cursor).
 
 **Invocación automática (opt-in):** GitHub Actions + Gemini
 (`GEMINI_API_KEY_REVIEWER`), usando el prompt en `agents/reviewer/prompt.md`
@@ -141,15 +142,16 @@ chat de Cursor).
 |-----------------|------------|
 | Reglas de seguridad | `standards/security-standards.md` |
 | Tests y quality gate | `standards/testing-standards.md` + CI |
-| Review de seguridad en PR | Reviewer (checklist) + skill `review-security` (Cursor) o `@security` (OpenCode) |
-| Review de bugs en PR | Skill `review-bugbot` (Cursor) o `@bugbot` (OpenCode) |
+| Review de seguridad en PR | Developer (self-review) + Reviewer (re-review o si falta self-review) + skill `review-security` |
+| Review de bugs en PR | Developer (self-review) + Reviewer (re-review o si falta self-review) + skill `review-bugbot` |
 | Validación de criterios de aceptación | Reviewer (checklist del Issue) |
 
 ### Por qué no hay QA Agent separado
 
 En una empresa real, QA existe. En nuestro flujo automatizado:
 
-1. **Developer** escribe tests (estándar).
+1. **Developer** escribe tests (estándar) y corre self-review (Bugbot + Security)
+   antes de abrir el PR.
 2. **CI** ejecuta tests en cada PR (gate automático).
 3. **Reviewer** valida criterios de aceptación del Issue.
 

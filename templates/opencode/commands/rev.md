@@ -1,5 +1,5 @@
 ---
-description: Reviewer Agent — review PR with @bugbot and @security
+description: Reviewer Agent — review PR (self-review aware; re-run bugbot on re-review)
 agent: build
 ---
 
@@ -21,21 +21,23 @@ Interpretá: `$ARGUMENTS`
 | URL de PR | Revisá ese PR |
 | `siguiente` / `next` / (vacío) | Revisá el PR abierto más reciente hacia `main` (si hay varios, listá y pedí cuál) |
 
-## Review profundo (OpenCode)
+## Bugbot y Security (OpenCode)
 
-Las skills Bugbot/Security de Cursor **no** están disponibles aquí.
-En su lugar:
+El Developer corre `@bugbot` + `@security` antes del PR. Seguí
+`agents/reviewer/prompt.md` Paso 3:
 
-1. Invocá el subagent `@bugbot` sobre el diff del PR (o pedí un review bug-focused equivalente).
-2. Invocá el subagent `@security` sobre el mismo diff.
-3. Integrá ambos resultados en el veredicto (secciones Bugbot y Security Review).
+- **Primera review** con Self-review válida (SHA = HEAD) → no re-ejecutar;
+  confiar en el resumen del Dev + revisión manual.
+- **Re-review** o Self-review ausente/incorrecta → invocá `@bugbot` y
+  `@security` en paralelo sobre el diff del PR.
 
-También podés usar `/bugbot` y `/security` si preferís corridas standalone antes del veredicto.
+Integrá resultados en las secciones Bugbot y Security Review del veredicto.
 
 ## Reglas
 
 - Si el CI está rojo, veredicto **Bloqueado** (no apruebes).
 - No implementes fixes; devolvé al Developer.
+- Calibración: ver matriz en `agents/reviewer/prompt.md` (no bloquear por lows/highs teóricos).
 - Emití el veredicto en el formato del prompt del Reviewer.
 - **Publicá el veredicto como comentario en el PR** con `gh pr comment` (no solo en el chat).
 - Firmá solo como **Reviewer Agent** (sin nombrar IDE/modelo).

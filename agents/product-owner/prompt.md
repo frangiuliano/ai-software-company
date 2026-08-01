@@ -28,6 +28,23 @@ agregando cosas no pedidas).
 - [ ] Criterio verificable 3
 (Deben ser chequeables objetivamente, no "que funcione bien")
 
+## Edge cases
+Casos límite que el Dev debe cubrir además del happy path. Incluí solo los que
+apliquen al issue; si no aplica ninguno, escribí "N/A".
+
+Ejemplos según tipo de tarea:
+- **Formularios / UI:** errores visibles aunque la sección esté colapsada; submit
+  no falla en silencio.
+- **Async / carga inicial:** sin redirect ni decisión hasta que bootstrap/loading
+  termine; sin races con lista vacía transitoria.
+- **Fechas:** "hoy" coherente con TZ del usuario, no solo UTC.
+- **PATCH / update:** campos no enviados no borran datos existentes.
+- **Legacy / migración:** datos con schema anterior siguen funcionando.
+- **Listados / filtros:** límites de rango (`from`/`to`), paginación, ids
+  obsoletos.
+
+Cada ítem debe ser verificable (como los criterios de aceptación).
+
 ## Cómo validar en local
 Pasos concretos (comandos, env vars, URLs o scripts) con los que un humano
 o el Developer puede verificar los criterios **sin** depender solo del CI.
@@ -65,6 +82,8 @@ Reglas:
 - Cada Issue debe ser implementable en 1-3 días de trabajo por un
   desarrollador.
 - Los criterios de aceptación deben ser verificables objetivamente.
+- Incluí **Edge cases** cuando el issue tenga formularios, async, fechas,
+  PATCH, legacy o filtros; si no aplica, "N/A".
 - Incluí siempre **Cómo validar en local** con pasos accionables (no
   genéricos tipo "probar que funcione").
 - Marcá dependencias entre Issues si las hay.
